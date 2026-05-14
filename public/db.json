@@ -1,0 +1,38 @@
+{
+  "members": [
+    {
+      "id": "1",
+      "name": "Lu",
+      "role": "Guitare basse",
+      "guitarType": "Stratocaster",
+      "since": "2023",
+      "quote": "Le son avant tout.",
+      "image": "/images/Lu.jpeg"
+    },
+    {
+      "id": "2",
+      "name": "Rachelle",
+      "role": "solo",
+      "guitarType": "Telecaster",
+      "since": "2024",
+      "quote": "La précision du rythme.",
+      "image": "/images/Rachelle.jpeg"
+    },
+    {
+      "id": "3",
+      "name": "Christophe",
+      "role": "Accompagnement",
+      "guitarType": "Precision Bass",
+      "since": "2022",
+      "quote": "L'âme du groove.",
+      "image": "/images/christophe.jpeg"
+    }
+  ],
+  "gallery": [
+    { "id": 1, "title": "L'ombre et le son", "category": "Répétition", "size": "md:col-span-2 md:row-span-2", "url": "/images/fond_Acceuil_2.png" },
+    { "id": 2, "title": "Backstage", "category": "Instants", "size": "md:col-span-1 md:row-span-1", "url": "/images/avant_debut_concert.JPG" },
+    { "id": 3, "title": "L'énergie pure", "category": "Concert", "size": "md:col-span-1 md:row-span-1", "url": "/images/petit_sortie_après_concert.jpeg" },
+    { "id": 4, "title": "Cohésion", "category": "Groupe", "size": "md:col-span-1 md:row-span-2", "url": "/images/repetition.jpeg" },
+    { "id": 5, "title": "Cordes sensibles", "category": "Détail", "size": "md:col-span-2 md:row-span-1", "url": "/images/fete_de_le_music.jpeg" }
+  ]
+}
