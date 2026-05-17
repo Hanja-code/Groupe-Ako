@@ -21,7 +21,8 @@ const Header = () => {
     }
   }, [isMenuOpen]);
 
-  const navItems = ['Accueil','Histoire', 'Univers','Les Membres', 'Contact'];
+  // "Contact" a été remplacé par "Événement"
+  const navItems = ['Accueil', 'Histoire', 'Univers', 'Les Membres', 'Événement'];
 
   return (
     <>
@@ -56,6 +57,7 @@ const Header = () => {
             {navItems.map((item) => (
               <a
                 key={item}
+                // Nettoie les accents et espaces pour avoir des hashs propres (#accueil, #histoire, #univers, #lesmembres, #événement)
                 href={`#${item.toLowerCase().replace(' ', '')}`}
                 className="text-[10px] uppercase tracking-[0.2em] font-bold text-zinc-300 hover:text-white transition-colors duration-300"
               >
@@ -64,11 +66,14 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* BOUTON ACTION DESKTOP */}
+          {/* BOUTON ACTION DESKTOP (Mène désormais à l'ancre #contact) */}
           <div className="hidden lg:block">
-            <button className="px-5 py-2 border border-white/30 text-[9px] uppercase tracking-widest text-white hover:bg-white hover:text-zinc-950 hover:border-white transition-all duration-300">
+            <a 
+              href="#contact" 
+              className="inline-block px-5 py-2 border border-white/30 text-[9px] uppercase tracking-widest text-white hover:bg-white hover:text-zinc-950 hover:border-white transition-all duration-300 text-center"
+            >
               Collaborer
-            </button>
+            </a>
           </div>
 
           {/* BURGER MENU MOBILE */}
@@ -107,9 +112,13 @@ const Header = () => {
             </a>
           ))}
           <div className={`mt-8 transition-all duration-700 delay-300 ${isMenuOpen ? 'opacity-100' : 'opacity-0'}`}>
-            <button className="px-12 py-4 border border-white text-[11px] uppercase tracking-[0.3em] text-white active:bg-white active:text-zinc-950 transition-all">
-              Réserver
-            </button>
+            <a 
+              href="#contact" 
+              onClick={() => setIsMenuOpen(false)}
+              className="inline-block px-12 py-4 border border-white text-[11px] uppercase tracking-[0.3em] text-white active:bg-white active:text-zinc-950 transition-all text-center"
+            >
+              Collaborer
+            </a>
           </div>
         </nav>
       </div>

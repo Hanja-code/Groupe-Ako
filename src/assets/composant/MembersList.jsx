@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import MemberCard from './MemberCard';
 
-const MembersList = () => {
+const MembersList = ({ onSelectMember }) => {
   // On remplace la constante statique par un état (state)
   const [membersData, setMembersData] = useState([]);
 
@@ -29,9 +29,16 @@ const MembersList = () => {
           </p>
         </div>
 
+        {/* La grille reste identique, on ajoute simplement le déclencheur de clic sur chaque membre */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           {membersData.map((member) => (
-            <MemberCard key={member.id} member={member} />
+            <div 
+              key={member.id} 
+              onClick={() => onSelectMember && onSelectMember(member)} 
+              className="cursor-pointer"
+            >
+              <MemberCard member={member} />
+            </div>
           ))}
         </div>
       </div>

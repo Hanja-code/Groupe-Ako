@@ -9,47 +9,68 @@ import Gallery from "./assets/composant/Gallery";
 import HistoryPage from "./assets/composant/HistoryPage";
 import MembersList from "./assets/composant/MembersList";
 import Contact from "./assets/composant/Contact";
+import MemberProfile from "./assets/composant/MemberProfile"; 
+import BookingPage from "./assets/composant/BookingPage"; 
+import TeaserPage from "./assets/composant/TeaserPage"; 
 
 const App = () => {
-  // 1. On crée un état pour savoir quelle page afficher
-  // Par défaut, on affiche l'accueil
   const [currentPage, setCurrentPage] = useState("accueil");
+  const [activeMember, setActiveMember] = useState(null);
 
-  // 2. On écoute les changements d'URL (quand on clique sur les liens du Header)
   useEffect(() => {
     const handleHashChange = () => {
-      // On récupère le nom après le # (ex: #histoire -> histoire)
-      const hash = window.location.hash.replace("#", "").toLowerCase();
+      // Nettoie le hash, convertit en minuscule et gère les variations d'accents du mot événement
+      let hash = window.location.hash.replace("#", "").toLowerCase();
+      
+      if (hash === "événement" || hash === "evenement") {
+        hash = "evenement";
+      }
+
       if (hash) {
+        if (hash !== "profil") {
+          setActiveMember(null);
+        }
         setCurrentPage(hash);
       } else {
         setCurrentPage("accueil");
+        setActiveMember(null);
       }
-      // On remonte en haut de page lors du changement
       window.scrollTo(0, 0);
     };
 
     window.addEventListener("hashchange", handleHashChange);
-    // On vérifie au chargement initial si un hash est présent
     handleHashChange();
 
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
+
+  // Fonction pour basculer sur la page profil d'un membre précis
+  const navigateToProfile = (member) => {
+    setActiveMember(member);
+    setCurrentPage("profil");
+    window.location.hash = "#profil";
+  };
+
+  // Fonctions génériques pour quitter une vue isolée
+  const handleBack = () => {
+    window.history.back(); 
+  };
 
   return (
     <div className="bg-zinc-950 min-h-screen">
       <Header />
 
       <main>
-        {/* 3. Affichage conditionnel des pages */}
-        
-        {/* PAGE ACCUEIL (Regroupe plusieurs sections) */}
+        {/* PAGE ACCUEIL */}
         {currentPage === "accueil" && (
           <>
             <Acceuil />
             <About />
-            <Team />
-            <FeaturedEvent />
+            <Team onSelectMember={navigateToProfile} />
+            <FeaturedEvent 
+              onNavigateToBooking={() => { setCurrentPage("reservation"); window.location.hash = "#reservation"; }}
+              onNavigateToTeaser={() => { setCurrentPage("teaser"); window.location.hash = "#teaser"; }}
+            />
             <Gallery />
           </>
         )}
@@ -57,7 +78,7 @@ const App = () => {
         {/* PAGE HISTOIRE */}
         {currentPage === "histoire" && <HistoryPage />}
 
-        {/* PAGE UNIVERS (On peut réutiliser About/Gallery ici) */}
+        {/* PAGE UNIVERS */}
         {currentPage === "univers" && (
           <>
             <About />
@@ -66,10 +87,35 @@ const App = () => {
         )}
 
         {/* PAGE LES MEMBRES */}
-        {currentPage === "lesmembres" && <MembersList />}
+        {currentPage === "lesmembres" && (
+          <MembersList onSelectMember={navigateToProfile} />
+        )}
 
-        {/* PAGE CONTACT */}
+        {/* VUE ISOLÉE : PAGE ÉVÉNEMENT (Appelée via l'onglet dédié du Header/Footer) */}
+        {currentPage === "evenement" && (
+          <FeaturedEvent 
+            onNavigateToBooking={() => { setCurrentPage("reservation"); window.location.hash = "#reservation"; }}
+            onNavigateToTeaser={() => { setCurrentPage("teaser"); window.location.hash = "#teaser"; }}
+          />
+        )}
+
+        {/* PAGE CONTACT (Accessible via le bouton "Collaborer") */}
         {currentPage === "contact" && <Contact />}
+
+        {/* VUE COMPLÈTE : PAGE DE PROFIL UNIQUE */}
+        {currentPage === "profil" && (
+          <MemberProfile member={activeMember} onBack={handleBack} />
+        )}
+
+        {/* VUE COMPLÈTE : PAGE DE RÉSERVATION */}
+        {currentPage === "reservation" && (
+          <BookingPage onBack={handleBack} />
+        )}
+
+        {/* VUE COMPLÈTE : PAGE DU TEASER VIDÉO */}
+        {currentPage === "teaser" && (
+          <TeaserPage onBack={handleBack} />
+        )}
       </main>
 
       <Footer />

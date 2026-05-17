@@ -3,36 +3,121 @@
     {
       "id": "1",
       "name": "Lu",
+      "fullName": "Lucianna Harison",
       "role": "Guitare basse",
       "guitarType": "Stratocaster",
       "since": "2023",
       "quote": "Le son avant tout.",
-      "image": "/images/Lu.jpeg"
+      "image": "/images/Lu.jpeg",
+      "contact": "lu.bass@ako-mg.com",
+      "favoriteSong": "Smooth Operator - Sade",
+      "description": "Passionnée par les lignes de basse profondes et chaleureuses, Lu apporte la fondation harmonique indispensable aux créations de AKO. Inspirée par la lutherie artisanale et les sonorités rétro, elle peaufine chaque réglage pour sculpter un grain unique."
     },
     {
       "id": "2",
       "name": "Rachelle",
+      "fullName": "Rachelle Razafy",
       "role": "solo",
       "guitarType": "Telecaster",
       "since": "2024",
       "quote": "La précision du rythme.",
-      "image": "/images/Rachelle.jpeg"
+      "image": "/images/Rachelle.jpeg",
+      "contact": "rachelle@ako-mg.com",
+      "favoriteSong": "Sultans of Swing - Dire Straits",
+      "description": "Véritable métronome du groupe, Rachelle fait chanter sa Telecaster avec une clarté et un dynamisme saisissants. Son jeu incisif et ses solos habités définissent l'énergie scénique de l'équipage."
     },
     {
       "id": "3",
       "name": "Christophe",
+      "fullName": "Christophe Andria",
       "role": "Accompagnement",
       "guitarType": "Precision Bass",
       "since": "2022",
       "quote": "L'âme du groove.",
-      "image": "/images/christophe.jpeg"
+      "image": "/images/christophe.jpeg",
+      "contact": "christophe@ako-mg.com",
+      "favoriteSong": "Come Together - The Beatles",
+      "description": "Compagnon de route de la première heure, Christophe tisse l'ossature rythmique qui fait bouger le public d'Ivokolo. Amoureux de l'acoustique et des textures organiques, il incarne l'esprit brut de AKO."
     }
   ],
+
   "gallery": [
-    { "id": 1, "title": "L'ombre et le son", "category": "Répétition", "size": "md:col-span-2 md:row-span-2", "url": "/images/fond_Acceuil_2.png" },
-    { "id": 2, "title": "Backstage", "category": "Instants", "size": "md:col-span-1 md:row-span-1", "url": "/images/avant_debut_concert.JPG" },
-    { "id": 3, "title": "L'énergie pure", "category": "Concert", "size": "md:col-span-1 md:row-span-1", "url": "/images/petit_sortie_après_concert.jpeg" },
-    { "id": 4, "title": "Cohésion", "category": "Groupe", "size": "md:col-span-1 md:row-span-2", "url": "/images/repetition.jpeg" },
-    { "id": 5, "title": "Cordes sensibles", "category": "Détail", "size": "md:col-span-2 md:row-span-1", "url": "/images/fete_de_le_music.jpeg" }
+    { 
+      "id": 1, 
+      "title": "Les heures tardives à chercher l'accord parfait", 
+      "category": "Répétition", 
+      "size": "md:col-span-2 md:row-span-2", 
+      "url": "/images/fond_Acceuil_2.png" 
+    },
+    { 
+      "id": 2, 
+      "title": "Le calme avant la tempête et les premiers frissons", 
+      "category": "Instants", 
+      "size": "md:col-span-1 md:row-span-1", 
+      "url": "/images/avant_debut_concert.JPG" 
+    },
+    { 
+      "id": 3, 
+      "title": "Quand les lumières s'éteignent, l'histoire continue", 
+      "category": "Concert", 
+      "size": "md:col-span-1 md:row-span-1", 
+      "url": "/images/petit_sortie_après_concert.jpeg" 
+    },
+    { 
+      "id": 4, 
+      "title": "Soudés dans le bruit et la ferveur du studio", 
+      "category": "Groupe", 
+      "size": "md:col-span-1 md:row-span-2", 
+      "url": "/images/repetition.jpeg" 
+    },
+    { 
+      "id": 5, 
+      "title": "Cette journé de juin où Ivokolo vibrait au rythme de la musique", 
+      "category": "Détail", 
+      "size": "md:col-span-2 md:row-span-1", 
+      "url": "/images/fete_de_le_music.jpeg" 
+    }
+  ],
+
+  "events": [
+    {
+      "id": "evt_1",
+      "title": "Live au Zénith",
+      "subtitle": "Le Retour sur Scène",
+      "date": "2026-12-20T21:00:00",
+      "location": "Paris, FR",
+      "city": "Paris",
+      "country": "FR",
+      "description": "Un teaser sonore de 30 minutes, une immersion totale dans l'univers de AKO. Préparez-vous pour une expérience acoustique inédite.",
+      "image": "/images/Affiche SOUVENIR.jpg",
+      "teaserUrl": "/video/teaser.mp4",
+      "tag": "Événement Principal"
+    },
+    {
+      "id": "evt_2",
+      "title": "Concert Acoustique Intime",
+      "subtitle": "Vibrations Primitives",
+      "date": "2026-08-15T20:00:00",
+      "location": "Ivokolo, Antananarivo",
+      "city": "Antananarivo",
+      "country": "MG",
+      "description": "Une rencontre brute autour des nouveaux instruments artisanaux de l'équipage. Places très limitées.",
+      "image": "/images/affiche_ivokolo.jpg",
+      "teaserUrl": null,
+      "tag": "Escale Exclusive"
+    },
+    {
+      "id": "evt_3",
+      "title": "Première Rencontre Acoustique",
+      "subtitle": "Les Origines de l'Écho",
+      "date": "2024-05-12T15:00:00",
+      "location": "CRAAM, Ankatso",
+      "city": "Antananarivo",
+      "country": "MG",
+      "description": "Le tout premier pas de AKO face au public. Présentation des prototypes de cajóns et flûtes artisanales.",
+      "image": "/images/affiche_craam.jpg",
+      "teaserUrl": null,
+      "tag": "Mémoire"
+    }
   ]
 }

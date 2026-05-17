@@ -14,6 +14,18 @@ const Gallery = () => {
       .catch((error) => console.error("Erreur galerie:", error));
   }, []);
 
+  // Fonction magique pour donner la bonne taille visible par Tailwind
+  const getGridSize = (id) => {
+    switch (id) {
+      case 1: return "md:col-span-2 md:row-span-2";
+      case 2: return "md:col-span-1 md:row-span-1";
+      case 3: return "md:col-span-1 md:row-span-1";
+      case 4: return "md:col-span-1 md:row-span-2";
+      case 5: return "md:col-span-2 md:row-span-1";
+      default: return "md:col-span-1 md:row-span-1";
+    }
+  };
+
   return (
     <section id="souvenirs" className="bg-zinc-950 py-32 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
@@ -41,7 +53,8 @@ const Gallery = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
-              className={`relative group overflow-hidden bg-zinc-900 border border-zinc-800 ${photo.size}`}
+              // Ici, on utilise getGridSize(photo.id) pour forcer l'attribution des styles
+              className={`relative group overflow-hidden bg-zinc-900 border border-zinc-800 ${getGridSize(photo.id)}`}
             >
               <img 
                 src={photo.url} 

@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import MemberCard from './MemberCard';
 
-const Team = () => {
-  // Remplacement de la constante par un état pour charger les données du db.json
+const Team = ({ onSelectMember }) => {
   const [members, setMembers] = useState([]);
 
   useEffect(() => {
@@ -11,8 +10,10 @@ const Team = () => {
     fetch('/db.json')
       .then((response) => response.json())
       .then((data) => {
-        // On utilise les données du fichier pour alimenter la section Team
-        setMembers(data.members);
+        // On mélange le tableau des membres de manière aléatoire
+        const shuffled = [...data.members].sort(() => 0.5 - Math.random());
+        // On n'en garde que les 3 premiers pour l'aperçu de l'accueil
+        setMembers(shuffled.slice(0, 3));
       })
       .catch((error) => console.error("Erreur lors du chargement de l'équipe :", error));
   }, []);
@@ -44,9 +45,16 @@ const Team = () => {
           </motion.div>
         </div>
 
+        {/* Le clic renvoie maintenant vers la fonction globale de navigation plein écran */}
         <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {members.map((member) => (
-            <MemberCard key={member.id} member={member} variants={itemVariants} />
+            <div 
+              key={member.id} 
+              onClick={() => onSelectMember && onSelectMember(member)} 
+              className="cursor-pointer"
+            >
+              <MemberCard member={member} variants={itemVariants} />
+            </div>
           ))}
         </motion.div>
       </div>

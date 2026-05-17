@@ -14,6 +14,15 @@ const Footer = () => {
     }
   };
 
+  // Remplacement de Contact par Événement pour s'aligner avec le Header
+  const navigationLinks = [
+    { name: 'Accueil', hash: '#accueil' },
+    { name: 'Les Membres', hash: '#lesmembres' },
+    { name: 'Univers', hash: '#univers' },
+    { name: 'Histoire', hash: '#histoire' },
+    { name: 'Événement', hash: '#événement' }
+  ];
+
   return (
     <footer className="bg-zinc-950 text-white pt-20 pb-10 px-6 md:px-12 border-t border-zinc-900">
       <div className="max-w-7xl mx-auto">
@@ -27,14 +36,17 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* COLONNE 2 : NAVIGATION RAPIDE */}
+          {/* COLONNE 2 : NAVIGATION RAPIDE INTERNE CORRIGÉE */}
           <div>
             <h3 className="text-xs uppercase tracking-[0.2em] text-zinc-300 mb-6 font-bold">Navigation</h3>
             <ul className="space-y-4">
-              {['Le Groupe', 'Live', 'Univers', 'Contact'].map((item) => (
-                <li key={item}>
-                  <a href={`#${item.toLowerCase()}`} className="text-sm text-zinc-500 hover:text-white transition-colors duration-300">
-                    {item}
+              {navigationLinks.map((link) => (
+                <li key={link.hash}>
+                  <a 
+                    href={link.hash} 
+                    className="text-sm text-zinc-500 hover:text-white transition-colors duration-300"
+                  >
+                    {link.name}
                   </a>
                 </li>
               ))}
@@ -56,7 +68,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* COLONNE 4 : NEWSLETTER / CONTACT */}
+          {/* COLONNE 4 : CONTACT */}
           <div>
             <h3 className="text-xs uppercase tracking-[0.2em] text-zinc-300 mb-6 font-bold">Contact</h3>
             <p className="text-sm text-zinc-500 mb-4">Pour toute demande de booking :</p>
