@@ -1,12 +1,11 @@
 import React from 'react'
-import image_3 from '../../../public/images/image_5.jpg'
 
 function Acceuil() {
   return (
     <section className="relative h-screen w-full overflow-hidden bg-zinc-950">
-      {/* Image de fond avec effet blur léger */}
+      {/* Image de fond avec effet blur léger - CORRECTION DU CHEMIN */}
       <img 
-        src={image_3}
+        src="/images/image_5.jpg"
         alt="AKO - Ambiance guitare en studio"
         className="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105" 
       />

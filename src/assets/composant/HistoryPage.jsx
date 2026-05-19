@@ -7,42 +7,42 @@ const HistoryPage = () => {
       title: "Les Débuts",
       subtitle: "L'ère de l'ANAC",
       content: "Tout a commencé à l'ANAC. Une période marquée par l'apprentissage en autodidacte et les premières difficultés techniques. C'est ici que le désir d'indépendance est né, menant à notre séparation avec l'orchestre principal.",
-      image: "/history-1.jpg",
+      image: "/public/images/ANAC.jpg",
       align: "left"
     },
     {
       title: "La Naissance",
       subtitle: "L'Orchestre Guitare",
       content: "L'idée était audacieuse : créer une formation centrée uniquement sur la guitare. Mais les débuts furent rudes. Le manque de cohésion et les problèmes logistiques ont failli mettre fin au projet avant même qu'il ne commence.",
-      image: "/history-2.jpg",
+      image: "/public/images/fond_Accueil.png",
       align: "right"
     },
     {
       title: "Le Grand Changement",
       subtitle: "L'Union fait la force",
       content: "Le projet du concert a tout changé. Les répétitions intensives et les efforts partagés ont soudé le groupe. Ce n'était plus seulement des musiciens, mais une entité unie par un objectif commun.",
-      image: "/history-3.jpg",
+      image: "/public/images/repetition.jpeg",
       align: "left"
     },
     {
       title: "Le Succès",
       subtitle: "Une nuit inoubliable",
       content: "Le concert fut une révélation. Les souvenirs de cette scène et l'attachement créé entre nous et le public ont marqué l'apogée de notre première aventure.",
-      image: "/history-4.jpg",
+      image: "/public/images/fin_de_concert.jpg",
       align: "right"
     },
     {
       title: "La Séparation",
       subtitle: "Le silence forcé",
       content: "Puis vint le temps des vacances et des contraintes financières. Le groupe s'est dispersé, laissant un vide immense et l'incertitude sur l'avenir de notre musique.",
-      image: "/history-5.jpg",
+      image: "/public/images/image_4.jpg",
       align: "left"
     },
     {
       title: "La Renaissance",
       subtitle: "AKO : Le Nouveau Départ",
       content: "Aujourd'hui, nous nous réunissons. Plus qu'une réunion, c'est une renaissance. AKO devient un projet indépendant, porté par l'expérience et une passion intacte.",
-      image: "/history-6.jpg",
+      image: "../../../public/images/renaissance.jpeg",
       align: "right"
     }
   ];
@@ -95,14 +95,18 @@ const HistoryPage = () => {
               </p>
             </div>
 
-            {/* IMAGE / VISUEL */}
-            <div className="flex-1 w-full aspect-video md:aspect-square bg-zinc-900 border border-zinc-800 overflow-hidden relative shadow-2xl">
-               <img 
+            {/* IMAGE / VISUEL AVEC ANIMATION REHAUSSÉE */}
+            <div className="flex-1 w-full aspect-video md:aspect-square bg-zinc-900 border border-zinc-800 overflow-hidden relative shadow-2xl group">
+               <motion.img 
                 src={section.image} 
                 alt={section.title}
-                className="w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity duration-700 grayscale hover:grayscale-0"
+                initial={{ scale: 1.1, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 0.6 }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
+                viewport={{ once: true }}
+                className="w-full h-full object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:opacity-100"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/40 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/40 to-transparent pointer-events-none"></div>
             </div>
           </motion.section>
         ))}
@@ -112,9 +116,13 @@ const HistoryPage = () => {
       <section className="relative z-10 mt-40 text-center px-6">
         <div className="h-20 w-[1px] bg-zinc-800 mx-auto mb-12"></div>
         <h3 className="text-2xl font-serif text-white mb-8 tracking-wide italic">L'aventure ne fait que commencer.</h3>
-        <button className="px-12 py-4 border border-white text-white text-[10px] uppercase tracking-[0.4em] hover:bg-white hover:text-zinc-950 transition-all duration-500">
+        
+        <a 
+          href="#rejoindre"
+          className="inline-block px-12 py-4 border border-white text-white text-[10px] uppercase tracking-[0.4em] hover:bg-white hover:text-zinc-950 transition-all duration-500 text-center"
+        >
           Rejoindre l'aventure
-        </button>
+        </a>
       </section>
     </main>
   );

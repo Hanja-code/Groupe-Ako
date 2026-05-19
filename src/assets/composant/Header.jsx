@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import Logo from '../../../public/images/logo.png'
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -21,8 +20,14 @@ const Header = () => {
     }
   }, [isMenuOpen]);
 
-  // "Contact" a été remplacé par "Événement"
   const navItems = ['Accueil', 'Histoire', 'Univers', 'Les Membres', 'Événement'];
+
+  // Fonction utilitaire pour générer un hash propre et identique à ceux attendus par App.jsx
+  const getCleanHash = (item) => {
+    let hash = item.toLowerCase().replace(' ', '');
+    if (hash === 'événement') return 'evenement';
+    return hash;
+  };
 
   return (
     <>
@@ -38,7 +43,7 @@ const Header = () => {
           {/* BLOC LOGO ET NOM */}
           <div className="flex items-center gap-3 z-[70]">
             <img 
-              src={Logo} 
+              src="/images/logo.png" 
               alt="Logo AKO" 
               className="h-8 md:h-10 w-auto object-contain transition-all duration-300"
             />
@@ -57,8 +62,8 @@ const Header = () => {
             {navItems.map((item) => (
               <a
                 key={item}
-                // Nettoie les accents et espaces pour avoir des hashs propres (#accueil, #histoire, #univers, #lesmembres, #événement)
-                href={`#${item.toLowerCase().replace(' ', '')}`}
+                // Utilisation du helper pour garantir que le lien pointe vers #evenement et non #événement
+                href={`#${getCleanHash(item)}`}
                 className="text-[10px] uppercase tracking-[0.2em] font-bold text-zinc-300 hover:text-white transition-colors duration-300"
               >
                 {item}
@@ -66,7 +71,7 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* BOUTON ACTION DESKTOP (Mène désormais à l'ancre #contact) */}
+          {/* BOUTON ACTION DESKTOP */}
           <div className="hidden lg:block">
             <a 
               href="#contact" 
@@ -101,7 +106,7 @@ const Header = () => {
           {navItems.map((item, index) => (
             <a
               key={item}
-              href={`#${item.toLowerCase().replace(' ', '')}`}
+              href={`#${getCleanHash(item)}`}
               onClick={() => setIsMenuOpen(false)}
               style={{ transitionDelay: `${index * 50}ms` }}
               className={`text-xl uppercase tracking-[0.5em] text-zinc-100 font-light hover:text-white transition-all ${

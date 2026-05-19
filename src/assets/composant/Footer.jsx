@@ -14,13 +14,13 @@ const Footer = () => {
     }
   };
 
-  // Remplacement de Contact par Événement pour s'aligner avec le Header
+  // CORRECTION : Changement de #événement en #evenement (sans accent) pour correspondre au routeur App.jsx
   const navigationLinks = [
     { name: 'Accueil', hash: '#accueil' },
     { name: 'Les Membres', hash: '#lesmembres' },
     { name: 'Univers', hash: '#univers' },
     { name: 'Histoire', hash: '#histoire' },
-    { name: 'Événement', hash: '#événement' }
+    { name: 'Événement', hash: '#evenement' }
   ];
 
   return (

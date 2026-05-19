@@ -80,44 +80,36 @@
   ],
 
   "events": [
-    {
-      "id": "evt_1",
-      "title": "Live au Zénith",
-      "subtitle": "Le Retour sur Scène",
-      "date": "2026-12-20T21:00:00",
-      "location": "Paris, FR",
-      "city": "Paris",
-      "country": "FR",
-      "description": "Un teaser sonore de 30 minutes, une immersion totale dans l'univers de AKO. Préparez-vous pour une expérience acoustique inédite.",
-      "image": "/images/Affiche SOUVENIR.jpg",
-      "teaserUrl": "/video/teaser.mp4",
-      "tag": "Événement Principal"
-    },
-    {
-      "id": "evt_2",
-      "title": "Concert Acoustique Intime",
-      "subtitle": "Vibrations Primitives",
-      "date": "2026-08-15T20:00:00",
-      "location": "Ivokolo, Antananarivo",
-      "city": "Antananarivo",
-      "country": "MG",
-      "description": "Une rencontre brute autour des nouveaux instruments artisanaux de l'équipage. Places très limitées.",
-      "image": "/images/affiche_ivokolo.jpg",
-      "teaserUrl": null,
-      "tag": "Escale Exclusive"
-    },
-    {
-      "id": "evt_3",
-      "title": "Première Rencontre Acoustique",
-      "subtitle": "Les Origines de l'Écho",
-      "date": "2024-05-12T15:00:00",
-      "location": "CRAAM, Ankatso",
-      "city": "Antananarivo",
-      "country": "MG",
-      "description": "Le tout premier pas de AKO face au public. Présentation des prototypes de cajóns et flûtes artisanales.",
-      "image": "/images/affiche_craam.jpg",
-      "teaserUrl": null,
-      "tag": "Mémoire"
-    }
-  ]
+  {
+    "id": 1,
+    "title": "Live au Zénith",
+    "subtitle": "Le Retour sur Scène",
+    "date": "2026-12-20T21:00:00",
+    "location": "Paris, FR",
+    "description": "Un teaser sonore de 30 minutes, une immersion totale dans l'univers de AKO. Préparez-vous pour une expérience acoustique inédite.",
+    "tag": "À la une — Prochain Événement",
+    "image": "/images/Affiche SOUVENIR.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Concert Acoustique Intime",
+    "subtitle": "Vibrations Primitives",
+    "date": "2026-06-15T20:00:00",
+    "location": "Ivokolo, Antananarivo",
+    "description": "Une rencontre brute autour des nouveaux instruments artisanaux de l'équipage. Places très limitées.",
+    "tag": "Escale Exclusive",
+    "image": "/images/fond_Acceuil_2.png"
+  },
+  {
+    "id": 3,
+    "title": "Première Rencontre Acoustique",
+    "subtitle": "Les Origines de l'Écho",
+    "date": "2024-05-12T15:00:00",
+    "location": "CRAAM, Ankatso",
+    "description": "Le tout premier pas de AKO face au public. Présentation des prototypes de cajóns et flûtes artisanales.",
+    "tag": "Mémoire",
+    "image": "/images/avant_debut_concert.JPG"
+  }
+]
+  
 }

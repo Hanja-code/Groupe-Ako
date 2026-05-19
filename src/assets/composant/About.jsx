@@ -1,5 +1,4 @@
 import React from 'react';
-import image_groupe from '../../../public/images/IMG_1335 (1).jpg'
 
 const About = () => {
   return (
@@ -26,7 +25,7 @@ const About = () => {
                 <span className="text-white font-medium">AKO</span> n’est pas seulement un groupe, c’est une résonance. Ce qui nous différencie ? Notre capacité à transformer le silence en une architecture sonore où chaque note a sa place, chaque rythme son histoire.
               </p>
               <p>
-                Notre mission est simple : créer un pont entre l'émotion pure et la précision technique, pour offrir une expérience qui reste, bien après la dernière note.
+                Notre mission est simple : créer un pont entre l'émotion pure et la précision technique, pour offer une expérience qui reste, bien après la dernière note.
               </p>
             </div>
 
@@ -46,7 +45,7 @@ const About = () => {
             
             <div className="aspect-[5/5] overflow-hidden bg-zinc-900 shadow-2xl">
               <img 
-                src={image_groupe}
+                src="/images/IMG_1335 (1).jpg" 
                 alt="Ambiance AKO" 
                 className="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
               />

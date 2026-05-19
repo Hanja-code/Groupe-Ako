@@ -5,6 +5,7 @@ import Footer from "./assets/composant/Footer";
 import About from "./assets/composant/About";
 import Team from "./assets/composant/Team";
 import FeaturedEvent from "./assets/composant/FeaturedEvent";
+import EventsTimeline from "./assets/composant/EventsTimeline";
 import Gallery from "./assets/composant/Gallery";
 import HistoryPage from "./assets/composant/HistoryPage";
 import MembersList from "./assets/composant/MembersList";
@@ -12,14 +13,28 @@ import Contact from "./assets/composant/Contact";
 import MemberProfile from "./assets/composant/MemberProfile"; 
 import BookingPage from "./assets/composant/BookingPage"; 
 import TeaserPage from "./assets/composant/TeaserPage"; 
+// AJOUT : Importation de la nouvelle page de communauté
+import JoinAdventurePage from "./assets/composant/JoinAdventurePage"; 
 
 const App = () => {
   const [currentPage, setCurrentPage] = useState("accueil");
   const [activeMember, setActiveMember] = useState(null);
+  
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    fetch('/db.json')
+      .then((response) => response.json())
+      .then((data) => {
+        if (data && data.events) {
+          setEvents(data.events);
+        }
+      })
+      .catch((error) => console.error("Erreur de chargement db.json depuis App.jsx:", error));
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
-      // Nettoie le hash, convertit en minuscule et gère les variations d'accents du mot événement
       let hash = window.location.hash.replace("#", "").toLowerCase();
       
       if (hash === "événement" || hash === "evenement") {
@@ -44,14 +59,12 @@ const App = () => {
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
-  // Fonction pour basculer sur la page profil d'un membre précis
   const navigateToProfile = (member) => {
     setActiveMember(member);
     setCurrentPage("profil");
     window.location.hash = "#profil";
   };
 
-  // Fonctions génériques pour quitter une vue isolée
   const handleBack = () => {
     window.history.back(); 
   };
@@ -70,6 +83,7 @@ const App = () => {
             <FeaturedEvent 
               onNavigateToBooking={() => { setCurrentPage("reservation"); window.location.hash = "#reservation"; }}
               onNavigateToTeaser={() => { setCurrentPage("teaser"); window.location.hash = "#teaser"; }}
+              onNavigateToTimeline={() => { setCurrentPage("evenement"); window.location.hash = "#evenement"; }}
             />
             <Gallery />
           </>
@@ -91,28 +105,35 @@ const App = () => {
           <MembersList onSelectMember={navigateToProfile} />
         )}
 
-        {/* VUE ISOLÉE : PAGE ÉVÉNEMENT (Appelée via l'onglet dédié du Header/Footer) */}
+        {/* PAGE ÉVÉNEMENT */}
         {currentPage === "evenement" && (
-          <FeaturedEvent 
+          <EventsTimeline 
+            eventsData={events}
             onNavigateToBooking={() => { setCurrentPage("reservation"); window.location.hash = "#reservation"; }}
-            onNavigateToTeaser={() => { setCurrentPage("teaser"); window.location.hash = "#teaser"; }}
           />
         )}
 
-        {/* PAGE CONTACT (Accessible via le bouton "Collaborer") */}
+        {/* AJOUT - PAGE REJOINDRE L'AVENTURE */}
+        {currentPage === "rejoindre" && (
+          <JoinAdventurePage 
+            onNavigateToContact={() => { setCurrentPage("contact"); window.location.hash = "#contact"; }} 
+          />
+        )}
+
+        {/* PAGE CONTACT */}
         {currentPage === "contact" && <Contact />}
 
-        {/* VUE COMPLÈTE : PAGE DE PROFIL UNIQUE */}
+        {/* PAGE DE PROFIL UNIQUE */}
         {currentPage === "profil" && (
           <MemberProfile member={activeMember} onBack={handleBack} />
         )}
 
-        {/* VUE COMPLÈTE : PAGE DE RÉSERVATION */}
+        {/* PAGE DE RÉSERVATION */}
         {currentPage === "reservation" && (
           <BookingPage onBack={handleBack} />
         )}
 
-        {/* VUE COMPLÈTE : PAGE DU TEASER VIDÉO */}
+        {/* PAGE DU TEASER VIDÉO */}
         {currentPage === "teaser" && (
           <TeaserPage onBack={handleBack} />
         )}
