@@ -7,42 +7,42 @@ const HistoryPage = () => {
       title: "Les Débuts",
       subtitle: "L'ère de l'ANAC",
       content: "Tout a commencé à l'ANAC. Une période marquée par l'apprentissage en autodidacte et les premières difficultés techniques. C'est ici que le désir d'indépendance est né, menant à notre séparation avec l'orchestre principal.",
-      image: "/public/images/ANAC.jpg",
+      image: "/images/ANAC.jpg", // CORRIGÉ
       align: "left"
     },
     {
       title: "La Naissance",
       subtitle: "L'Orchestre Guitare",
       content: "L'idée était audacieuse : créer une formation centrée uniquement sur la guitare. Mais les débuts furent rudes. Le manque de cohésion et les problèmes logistiques ont failli mettre fin au projet avant même qu'il ne commence.",
-      image: "/public/images/fond_Accueil.png",
+      image: "/images/fond_Accueil.png", // CORRIGÉ
       align: "right"
     },
     {
       title: "Le Grand Changement",
       subtitle: "L'Union fait la force",
       content: "Le projet du concert a tout changé. Les répétitions intensives et les efforts partagés ont soudé le groupe. Ce n'était plus seulement des musiciens, mais une entité unie par un objectif commun.",
-      image: "/public/images/repetition.jpeg",
+      image: "/images/repetition.jpeg", // CORRIGÉ
       align: "left"
     },
     {
       title: "Le Succès",
       subtitle: "Une nuit inoubliable",
       content: "Le concert fut une révélation. Les souvenirs de cette scène et l'attachement créé entre nous et le public ont marqué l'apogée de notre première aventure.",
-      image: "/public/images/fin_de_concert.jpg",
+      image: "/images/fin_de_concert.jpg", // CORRIGÉ
       align: "right"
     },
     {
       title: "La Séparation",
       subtitle: "Le silence forcé",
       content: "Puis vint le temps des vacances et des contraintes financières. Le groupe s'est dispersé, laissant un vide immense et l'incertitude sur l'avenir de notre musique.",
-      image: "/public/images/image_4.jpg",
+      image: "/images/image_4.jpg", // CORRIGÉ
       align: "left"
     },
     {
       title: "La Renaissance",
       subtitle: "AKO : Le Nouveau Départ",
-      content: "Aujourd'hui, nous nous réunissons. Plus qu'une réunion, c'est une renaissance. AKO devient un projet indépendant, porté par l'expérience et une passion intacte.",
-      image: "../../../public/images/renaissance.jpeg",
+      content: "Aujourd'hui, nous nous réunissons. Plus qu'une réunion, c'est une renaissance. AKO devient un projet indépendant, porté by l'expérience et une passion intacte.",
+      image: "/images/renaissance.jpeg", // CORRIGÉ ET SÉCURISÉ
       align: "right"
     }
   ];
